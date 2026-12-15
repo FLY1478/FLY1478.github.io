@@ -1,0 +1,1651 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>数字叙事的多重切面 | HTML 画册预演</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Noto+Sans+SC:wght@300;400;500;700&family=Noto+Serif+SC:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --paper: #f6f1e8;
+        --paper-deep: #ece4d8;
+        --ink: #1d1b18;
+        --muted: #665f58;
+        --line: rgba(61, 52, 46, 0.22);
+        --line-strong: rgba(105, 78, 64, 0.55);
+        --accent: #7d4c37;
+        --accent-soft: rgba(125, 76, 55, 0.12);
+        --shadow: 0 26px 80px rgba(31, 25, 20, 0.15);
+        --page-gap: 36px;
+        --page-radius: 18px;
+        --toolbar-bg: rgba(247, 243, 235, 0.92);
+        --noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.14' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.16'/%3E%3C/svg%3E");
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        color: var(--ink);
+        font-family: "Noto Sans SC", sans-serif;
+        background:
+          radial-gradient(circle at top left, rgba(125, 76, 55, 0.18), transparent 34%),
+          linear-gradient(180deg, #f3ede2 0%, #efe8dc 100%);
+      }
+
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        background-image: var(--noise);
+        opacity: 0.28;
+        mix-blend-mode: multiply;
+      }
+
+      .toolbar {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 16px 20px;
+        backdrop-filter: blur(16px);
+        background: var(--toolbar-bg);
+        border-bottom: 1px solid rgba(55, 43, 38, 0.08);
+      }
+
+      .toolbar h1 {
+        margin: 0;
+        font-family: "Noto Serif SC", serif;
+        font-size: clamp(1.1rem, 2vw, 1.5rem);
+        font-weight: 600;
+        letter-spacing: 0.08em;
+      }
+
+      .toolbar p {
+        margin: 4px 0 0;
+        color: var(--muted);
+        font-size: 0.84rem;
+      }
+
+      .toolbar-actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .toolbar button,
+      .toolbar a {
+        appearance: none;
+        border: 1px solid rgba(61, 52, 46, 0.18);
+        background: rgba(255, 255, 255, 0.45);
+        color: var(--ink);
+        font: inherit;
+        padding: 10px 16px;
+        border-radius: 999px;
+        cursor: pointer;
+        text-decoration: none;
+        transition: transform 180ms ease, border-color 180ms ease, background 180ms ease;
+      }
+
+      .toolbar button:hover,
+      .toolbar a:hover {
+        transform: translateY(-1px);
+        border-color: rgba(61, 52, 46, 0.38);
+        background: rgba(255, 255, 255, 0.72);
+      }
+
+      .toolbar .status {
+        font-size: 0.78rem;
+        padding: 10px 14px;
+        border-radius: 999px;
+        color: var(--accent);
+        background: rgba(125, 76, 55, 0.08);
+        border: 1px solid rgba(125, 76, 55, 0.16);
+      }
+
+      .book-shell {
+        padding: 28px 16px 120px;
+      }
+
+      .book {
+        display: flex;
+        flex-direction: column;
+        gap: var(--page-gap);
+        align-items: center;
+      }
+
+      body.overview .book {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 22px;
+        align-items: start;
+      }
+
+      .page {
+        position: relative;
+        width: min(1400px, calc(100vw - 32px));
+        aspect-ratio: 297 / 210;
+        background: var(--paper);
+        border-radius: var(--page-radius);
+        overflow: hidden;
+        box-shadow: var(--shadow);
+        border: 1px solid rgba(73, 56, 48, 0.08);
+      }
+
+      body.overview .page {
+        width: 100%;
+      }
+
+      .page::before {
+        content: "";
+        position: absolute;
+        inset: 14px;
+        border: 1px solid var(--line);
+        pointer-events: none;
+      }
+
+      .page::after {
+        content: "";
+        position: absolute;
+        inset: 24px;
+        border: 1px solid rgba(125, 76, 55, 0.12);
+        pointer-events: none;
+      }
+
+      .page-no {
+        position: absolute;
+        left: 24px;
+        bottom: 18px;
+        z-index: 3;
+        font-family: "DM Mono", monospace;
+        font-size: 0.7rem;
+        letter-spacing: 0.18em;
+        color: rgba(61, 52, 46, 0.42);
+      }
+
+      .page-inner {
+        position: relative;
+        display: grid;
+        width: 100%;
+        height: 100%;
+        padding: 26px;
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        font-family: "DM Mono", monospace;
+        font-size: 0.68rem;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        color: var(--accent);
+      }
+
+      .eyebrow::after {
+        content: "";
+        width: 66px;
+        height: 1px;
+        background: rgba(125, 76, 55, 0.5);
+      }
+
+      .display {
+        font-family: "Noto Serif SC", serif;
+        font-weight: 600;
+        line-height: 1.05;
+        letter-spacing: 0.02em;
+      }
+
+      .display-xl {
+        font-size: clamp(2.5rem, 6vw, 4.9rem);
+      }
+
+      .display-lg {
+        font-size: clamp(2rem, 4vw, 3.4rem);
+      }
+
+      .display-md {
+        font-size: clamp(1.45rem, 2.5vw, 2.3rem);
+      }
+
+      .lede {
+        margin: 0;
+        color: var(--muted);
+        font-size: clamp(0.95rem, 1.5vw, 1.15rem);
+        line-height: 1.85;
+      }
+
+      .micro {
+        font-family: "DM Mono", monospace;
+        font-size: 0.72rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: rgba(61, 52, 46, 0.48);
+      }
+
+      .rule {
+        height: 1px;
+        background: linear-gradient(90deg, rgba(125, 76, 55, 0.9), rgba(125, 76, 55, 0));
+      }
+
+      .frame-label {
+        position: absolute;
+        top: 16px;
+        right: 18px;
+        z-index: 3;
+        font-family: "DM Mono", monospace;
+        font-size: 0.68rem;
+        letter-spacing: 0.16em;
+        color: rgba(246, 241, 232, 0.66);
+      }
+
+      .cover {
+        background:
+          linear-gradient(135deg, rgba(125, 76, 55, 0.06), rgba(29, 27, 24, 0.02)),
+          var(--paper);
+      }
+
+      .cover .page-inner {
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 22px;
+      }
+
+      .cover-copy {
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        padding: 6px 0 10px;
+      }
+
+      .cover-copy .kicker {
+        font-family: "DM Mono", monospace;
+        color: var(--accent);
+        letter-spacing: 0.22em;
+        font-size: 0.74rem;
+        text-transform: uppercase;
+      }
+
+      .cover-title {
+        margin: 10px 0 12px;
+      }
+
+      .cover-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px 18px;
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+
+      .cover-montage {
+        position: relative;
+        min-height: 100%;
+      }
+
+      .cover-card {
+        position: absolute;
+        overflow: hidden;
+        border: 1px solid rgba(246, 241, 232, 0.22);
+        box-shadow: 0 18px 44px rgba(21, 16, 13, 0.24);
+      }
+
+      .cover-card img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        filter: saturate(0.92) contrast(1.02);
+      }
+
+      .cover-card.one {
+        top: 0;
+        right: 10px;
+        width: 52%;
+        height: 44%;
+      }
+
+      .cover-card.two {
+        left: 6%;
+        top: 30%;
+        width: 48%;
+        height: 42%;
+      }
+
+      .cover-card.three {
+        right: 0;
+        bottom: 3%;
+        width: 56%;
+        height: 36%;
+      }
+
+      .cover-line,
+      .chapter-line {
+        position: absolute;
+        border: 1px solid rgba(125, 76, 55, 0.22);
+        pointer-events: none;
+      }
+
+      .cover-line.a {
+        inset: 30px 40px auto auto;
+        width: 220px;
+        height: 110px;
+      }
+
+      .cover-line.b {
+        inset: auto auto 26px 18px;
+        width: 180px;
+        height: 92px;
+      }
+
+      .half-title .page-inner,
+      .breath .page-inner,
+      .closing .page-inner,
+      .inside-back .page-inner,
+      .back-cover .page-inner {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: flex-start;
+      }
+
+      .half-title .page-inner {
+        padding: 38px 42px;
+      }
+
+      .half-title blockquote,
+      .closing blockquote {
+        margin: 0;
+        max-width: 72%;
+        font-family: "Noto Serif SC", serif;
+        font-size: clamp(1.65rem, 3vw, 2.8rem);
+        line-height: 1.55;
+      }
+
+      .toc .page-inner {
+        grid-template-columns: 0.9fr 1.1fr;
+        gap: 28px;
+        align-items: stretch;
+      }
+
+      .toc .index-list {
+        display: grid;
+        gap: 14px;
+        align-content: end;
+      }
+
+      .toc-entry {
+        display: grid;
+        grid-template-columns: auto 1fr auto;
+        gap: 12px;
+        align-items: center;
+        padding: 10px 0;
+        border-bottom: 1px solid rgba(61, 52, 46, 0.08);
+      }
+
+      .toc-entry span:first-child {
+        font-family: "DM Mono", monospace;
+        color: var(--accent);
+        font-size: 0.8rem;
+      }
+
+      .toc-entry strong {
+        font-size: 1.06rem;
+        font-weight: 500;
+      }
+
+      .bio .page-inner,
+      .capability .page-inner {
+        grid-template-columns: 1fr 1fr;
+        gap: 26px;
+      }
+
+      .bio-visual {
+        position: relative;
+        overflow: hidden;
+        background:
+          linear-gradient(160deg, rgba(125, 76, 55, 0.14), transparent 45%),
+          rgba(61, 52, 46, 0.08);
+      }
+
+      .bio-visual img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        mix-blend-mode: multiply;
+        opacity: 0.72;
+      }
+
+      .keyword-stack {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 20px;
+      }
+
+      .pill {
+        padding: 9px 14px;
+        border-radius: 999px;
+        border: 1px solid rgba(125, 76, 55, 0.18);
+        background: rgba(125, 76, 55, 0.05);
+        color: var(--accent);
+        font-size: 0.82rem;
+      }
+
+      .capability-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+        align-content: start;
+      }
+
+      .capability-card {
+        position: relative;
+        padding: 18px;
+        background: rgba(255, 255, 255, 0.26);
+        border: 1px solid rgba(61, 52, 46, 0.08);
+      }
+
+      .capability-card::before {
+        content: "";
+        position: absolute;
+        inset: 8px;
+        border: 1px solid rgba(125, 76, 55, 0.12);
+      }
+
+      .capability-card strong {
+        display: block;
+        margin-bottom: 10px;
+        font-family: "Noto Serif SC", serif;
+        font-size: 1.15rem;
+      }
+
+      .chapter {
+        color: var(--ink);
+        background:
+          linear-gradient(145deg, rgba(125, 76, 55, 0.08), transparent 34%),
+          var(--paper-deep);
+      }
+
+      .chapter .page-inner {
+        grid-template-columns: 1fr 0.95fr;
+        gap: 20px;
+        align-items: center;
+      }
+
+      .chapter-mark {
+        font-family: "Noto Serif SC", serif;
+        font-size: clamp(4rem, 10vw, 8rem);
+        color: rgba(125, 76, 55, 0.82);
+        line-height: 0.9;
+      }
+
+      .chapter-graphic {
+        position: relative;
+        align-self: stretch;
+        min-height: 100%;
+      }
+
+      .chapter-graphic::before,
+      .chapter-graphic::after {
+        content: "";
+        position: absolute;
+        border: 1px solid rgba(125, 76, 55, 0.28);
+      }
+
+      .chapter-graphic::before {
+        inset: 12% 18% 18% 8%;
+      }
+
+      .chapter-graphic::after {
+        inset: 24% 8% 12% 18%;
+      }
+
+      .case-opening,
+      .series-opening {
+        color: #f6f1e8;
+        background: #14110f;
+      }
+
+      .case-opening .page-inner,
+      .series-opening .page-inner {
+        padding: 0;
+      }
+
+      .hero-bleed {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+      }
+
+      .hero-bleed img,
+      .hero-bleed .frame-capture,
+      .hero-bleed canvas {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+
+      .hero-bleed::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background:
+          linear-gradient(180deg, rgba(12, 10, 9, 0.1), rgba(12, 10, 9, 0.72)),
+          linear-gradient(120deg, rgba(125, 76, 55, 0.16), transparent 36%);
+      }
+
+      .hero-copy {
+        position: absolute;
+        left: 28px;
+        right: 28px;
+        bottom: 28px;
+        z-index: 2;
+        display: grid;
+        gap: 14px;
+      }
+
+      .hero-copy .meta-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px 16px;
+        font-size: 0.88rem;
+        color: rgba(246, 241, 232, 0.76);
+      }
+
+      .case-study .page-inner,
+      .support .page-inner,
+      .contact .page-inner {
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 22px;
+      }
+
+      .case-visual,
+      .support-visual,
+      .contact-visual {
+        position: relative;
+        overflow: hidden;
+        background: rgba(61, 52, 46, 0.06);
+      }
+
+      .case-visual img,
+      .support-visual img,
+      .case-visual .frame-capture,
+      .support-visual .frame-capture,
+      .contact-visual img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+
+      .case-visual .frame-overlay {
+        position: absolute;
+        inset: 10px;
+        border: 1px solid rgba(246, 241, 232, 0.16);
+        pointer-events: none;
+      }
+
+      .case-copy,
+      .support-copy {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 14px;
+      }
+
+      .meta-stack {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        padding: 16px 0;
+        border-top: 1px solid rgba(61, 52, 46, 0.08);
+        border-bottom: 1px solid rgba(61, 52, 46, 0.08);
+      }
+
+      .meta-item {
+        display: grid;
+        grid-template-columns: 84px 1fr;
+        gap: 10px;
+        align-items: start;
+      }
+
+      .meta-item span {
+        font-family: "DM Mono", monospace;
+        color: var(--accent);
+        font-size: 0.72rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
+
+      .evidence-list {
+        display: grid;
+        gap: 12px;
+      }
+
+      .evidence-list article {
+        padding: 14px 14px 14px 16px;
+        background: rgba(125, 76, 55, 0.05);
+        border-left: 2px solid rgba(125, 76, 55, 0.42);
+      }
+
+      .evidence-list strong {
+        display: block;
+        margin-bottom: 6px;
+        font-family: "Noto Serif SC", serif;
+        font-size: 1rem;
+      }
+
+      .process .page-inner {
+        grid-template-rows: auto auto 1fr;
+        gap: 12px;
+      }
+
+      .film-strip,
+      .triple-strip,
+      .ae-strip {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px;
+      }
+
+      .film-cell,
+      .series-card,
+      .honor-card,
+      .poster-card {
+        position: relative;
+        overflow: hidden;
+        background: rgba(61, 52, 46, 0.08);
+        border: 1px solid rgba(61, 52, 46, 0.08);
+      }
+
+      .film-cell .frame-capture,
+      .series-card .frame-capture,
+      .ae-strip .frame-capture,
+      .film-cell canvas,
+      .series-card canvas,
+      .ae-strip canvas {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+
+      .film-caption {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px;
+        font-size: 0.85rem;
+        color: var(--muted);
+      }
+
+      .result-page .page-inner,
+      .honors .page-inner {
+        grid-template-columns: 0.9fr 1.1fr;
+        gap: 20px;
+      }
+
+      .result-side {
+        display: grid;
+        gap: 14px;
+      }
+
+      .result-side .quote {
+        font-family: "Noto Serif SC", serif;
+        font-size: 1.45rem;
+        line-height: 1.55;
+      }
+
+      .certificate {
+        overflow: hidden;
+        background: rgba(61, 52, 46, 0.06);
+        border: 1px solid rgba(61, 52, 46, 0.08);
+      }
+
+      .certificate img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+
+      .series-overview .page-inner {
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: 18px;
+      }
+
+      .series-stack {
+        display: grid;
+        grid-template-rows: 1fr 1fr;
+        gap: 14px;
+      }
+
+      .method .page-inner {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+      }
+
+      .method-card {
+        padding: 18px;
+        background: rgba(255, 255, 255, 0.22);
+        border: 1px solid rgba(61, 52, 46, 0.08);
+      }
+
+      .method-card strong {
+        display: block;
+        margin-bottom: 10px;
+        font-family: "Noto Serif SC", serif;
+        font-size: 1.16rem;
+      }
+
+      .poster-wall {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      .poster-wall img,
+      .poster-focus img,
+      .detail-crop img,
+      .support-visual img,
+      .honor-card img,
+      .contact-visual img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+
+      .poster-detail .page-inner {
+        grid-template-columns: 1.08fr 0.92fr;
+        gap: 18px;
+      }
+
+      .poster-focus {
+        position: relative;
+        overflow: hidden;
+        border: 1px solid rgba(61, 52, 46, 0.08);
+      }
+
+      .detail-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-rows: 1fr 1fr;
+        gap: 10px;
+      }
+
+      .detail-crop {
+        overflow: hidden;
+        border: 1px solid rgba(61, 52, 46, 0.08);
+      }
+
+      .honor-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .honor-copy {
+        display: grid;
+        gap: 14px;
+        align-content: start;
+      }
+
+      .honor-copy ul {
+        margin: 0;
+        padding-left: 20px;
+        color: var(--muted);
+        line-height: 1.8;
+      }
+
+      .contact-grid {
+        display: grid;
+        gap: 14px;
+      }
+
+      .contact-item {
+        display: grid;
+        grid-template-columns: 72px 1fr;
+        gap: 10px;
+        padding: 12px 0;
+        border-top: 1px solid rgba(61, 52, 46, 0.08);
+      }
+
+      .contact-item strong {
+        font-family: "DM Mono", monospace;
+        color: var(--accent);
+        font-size: 0.74rem;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+      }
+
+      .contact-visual {
+        display: grid;
+        grid-template-rows: 1fr auto;
+        gap: 14px;
+        background: transparent;
+        border: none;
+      }
+
+      .qr-box,
+      .resume-box {
+        overflow: hidden;
+        background: rgba(255, 255, 255, 0.32);
+        border: 1px solid rgba(61, 52, 46, 0.08);
+      }
+
+      .qr-box {
+        display: grid;
+        place-items: center;
+        padding: 16px;
+      }
+
+      .qr-box img {
+        width: 78%;
+        height: auto;
+        object-fit: contain;
+      }
+
+      .resume-box {
+        max-height: 88px;
+      }
+
+      .frame-capture {
+        position: relative;
+        overflow: hidden;
+        background:
+          linear-gradient(135deg, rgba(125, 76, 55, 0.2), rgba(61, 52, 46, 0.08)),
+          linear-gradient(180deg, rgba(29, 27, 24, 0.22), rgba(29, 27, 24, 0));
+      }
+
+      .frame-capture::before {
+        content: attr(data-label);
+        position: absolute;
+        left: 14px;
+        bottom: 12px;
+        z-index: 2;
+        font-family: "DM Mono", monospace;
+        font-size: 0.68rem;
+        letter-spacing: 0.14em;
+        color: rgba(246, 241, 232, 0.85);
+      }
+
+      .frame-capture img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+
+      .stack {
+        display: grid;
+        gap: 14px;
+      }
+
+      .muted-box {
+        padding: 16px;
+        border: 1px solid rgba(61, 52, 46, 0.08);
+        background: rgba(255, 255, 255, 0.18);
+      }
+
+      .small {
+        font-size: 0.92rem;
+        line-height: 1.8;
+        color: var(--muted);
+      }
+
+      .back-cover {
+        background:
+          linear-gradient(160deg, rgba(125, 76, 55, 0.08), transparent 36%),
+          var(--paper-deep);
+      }
+
+      .back-cover .page-inner {
+        justify-content: flex-end;
+        align-items: flex-start;
+      }
+
+      .back-signoff {
+        display: grid;
+        gap: 10px;
+      }
+
+      @media (max-width: 980px) {
+        .toolbar {
+          position: static;
+        }
+
+        body.overview .book {
+          grid-template-columns: 1fr;
+        }
+
+        .page {
+          width: calc(100vw - 20px);
+          border-radius: 12px;
+        }
+
+        .cover .page-inner,
+        .toc .page-inner,
+        .bio .page-inner,
+        .capability .page-inner,
+        .chapter .page-inner,
+        .case-study .page-inner,
+        .support .page-inner,
+        .contact .page-inner,
+        .result-page .page-inner,
+        .honors .page-inner,
+        .series-overview .page-inner,
+        .poster-detail .page-inner,
+        .method .page-inner {
+          grid-template-columns: 1fr;
+        }
+
+        .poster-wall {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+
+        .film-strip,
+        .film-caption,
+        .triple-strip,
+        .ae-strip,
+        .honor-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .half-title blockquote,
+        .closing blockquote {
+          max-width: none;
+          font-size: 1.45rem;
+        }
+      }
+
+      @media print {
+        @page {
+          size: A4 landscape;
+          margin: 0;
+        }
+
+        body {
+          background: #fff;
+        }
+
+        body::before,
+        .toolbar {
+          display: none !important;
+        }
+
+        .book-shell {
+          padding: 0;
+        }
+
+        .book {
+          display: block;
+        }
+
+        .page {
+          width: 297mm;
+          height: 210mm;
+          margin: 0;
+          border: none;
+          border-radius: 0;
+          box-shadow: none;
+          break-after: page;
+          page-break-after: always;
+        }
+
+        .page:last-child {
+          break-after: auto;
+          page-break-after: auto;
+        }
+      }
+    </style>
+  <script src="/_next/static/portfolio-navigation-abdeb5df0d1af718.js"></script></head>
+  <body>
+    <header class="toolbar">
+      <div>
+        <h1>《数字叙事的多重切面》 HTML 画册预演</h1>
+        <p>32P / A4 横版 / 企业画册感 / 可直接继续优化内容与版式</p>
+      </div>
+      <div class="toolbar-actions">
+        <span class="status">本版本优先解决：结构、气质、图文关系</span>
+        <button type="button" id="toggleView">切换概览</button>
+        <button type="button" id="printBooklet">打印 / 导出 PDF</button>
+        <span class="status">生产文档在 workspace 的 <code>docs/booklet</code></span>
+      </div>
+    </header>
+
+    <div class="book-shell">
+      <main class="book">
+        <section class="page cover" id="page-01">
+          <div class="page-inner">
+            <div class="cover-copy">
+              <div class="kicker">Digital Narrative Portfolio</div>
+              <h2 class="cover-title display display-xl">数字叙事的<br />多重切面</h2>
+              <p class="lede">
+                在影像、交互与生成式媒介之间，我尝试把复杂的系统与情绪，
+                转化为可被看见、可被感知、可被记住的叙事。
+              </p>
+              <div class="cover-meta">
+                <span>张飞</span>
+                <span>数字内容创作</span>
+                <span>作品集 2024–2026</span>
+              </div>
+            </div>
+            <div class="cover-montage">
+              <div class="cover-card one"><img src="images/agentland-1.png" alt="AgentLand 项目画面" /></div>
+              <div class="cover-card two"><img src="images/video-award.png" alt="微电影项目画面" /></div>
+              <div class="cover-card three"><img src="images/poster-design-1.jpg" alt="海报作品" /></div>
+              <div class="cover-line a"></div>
+              <div class="cover-line b"></div>
+            </div>
+          </div>
+          <div class="page-no">01</div>
+        </section>
+
+        <section class="page half-title" id="page-02">
+          <div class="page-inner">
+            <blockquote>
+              在影像、交互与生成式媒介之间，<br />
+              我尝试把复杂的系统与情绪，<br />
+              转化为可被看见、可被感知、可被记住的叙事。
+            </blockquote>
+          </div>
+          <div class="page-no">02</div>
+        </section>
+
+        <section class="page toc" id="page-03">
+          <div class="page-inner">
+            <div class="stack">
+              <div class="eyebrow">Contents</div>
+              <h2 class="display display-lg">目录</h2>
+              <p class="lede">
+                这不是按软件分类的项目堆叠，而是一条由系统、影像与视觉转译
+                组成的创作路径。
+              </p>
+            </div>
+            <div class="index-list">
+              <div class="toc-entry"><span>01</span><strong>系统叙事</strong><span>06</span></div>
+              <div class="toc-entry"><span>02</span><strong>影像叙事</strong><span>13</span></div>
+              <div class="toc-entry"><span>03</span><strong>视觉转译</strong><span>22</span></div>
+              <div class="toc-entry"><span>04</span><strong>荣誉与联系</strong><span>28</span></div>
+            </div>
+          </div>
+          <div class="page-no">03</div>
+        </section>
+
+        <section class="page bio" id="page-04">
+          <div class="page-inner">
+            <div class="stack">
+              <div class="eyebrow">Profile</div>
+              <h2 class="display display-lg">不是把项目做完，<br />而是把判断留下。</h2>
+              <p class="lede">
+                我是张飞，重庆理工大学广告学本科在读。我的创作包括品牌广告、视觉设计、影像、交互、AI 教学与数学建模实践。
+              </p>
+              <div class="keyword-stack">
+                <span class="pill">影像叙事</span>
+                <span class="pill">系统表达</span>
+                <span class="pill">生成实验</span>
+                <span class="pill">视觉转译</span>
+              </div>
+              <p class="small">
+                我希望别人翻完这本册子之后，不只是知道我会哪些工具，而是能明确判断：
+                我擅长把抽象主题转成有秩序、有气质、能被感知的作品。
+              </p>
+            </div>
+            <div class="bio-visual">
+              <img src="images/poster-design-3.jpg" alt="视觉背景" />
+            </div>
+          </div>
+          <div class="page-no">04</div>
+        </section>
+
+        <section class="page capability" id="page-05">
+          <div class="page-inner">
+            <div class="stack">
+              <div class="eyebrow">Capability</div>
+              <h2 class="display display-lg">四项能力，构成同一种创作方法。</h2>
+              <p class="lede">它们不是四条平行线，而是一套彼此联动的方法系统。</p>
+            </div>
+            <div class="capability-grid">
+              <article class="capability-card">
+                <strong>系统叙事</strong>
+                <p class="small">把复杂交互、逻辑结构与用户路径，组织成可被理解的体验。</p>
+              </article>
+              <article class="capability-card">
+                <strong>影像叙事</strong>
+                <p class="small">通过镜头、节奏、声音与情绪控制，让故事拥有被感知的温度。</p>
+              </article>
+              <article class="capability-card">
+                <strong>生成实验</strong>
+                <p class="small">把生成式工具转化为创作语言，而不是效率替代品。</p>
+              </article>
+              <article class="capability-card">
+                <strong>视觉转译</strong>
+                <p class="small">把文化、品牌与概念拆解后，再重组为有辨识度的图像系统。</p>
+              </article>
+            </div>
+          </div>
+          <div class="page-no">05</div>
+        </section>
+
+        <section class="page chapter" id="page-06">
+          <div class="page-inner">
+            <div class="stack">
+              <div class="chapter-mark">01</div>
+              <div class="eyebrow">System Narrative</div>
+              <h2 class="display display-lg">系统叙事</h2>
+              <p class="lede">系统不是冰冷的结构。当逻辑被重新组织，体验就会开始说话。</p>
+            </div>
+            <div class="chapter-graphic"></div>
+          </div>
+          <div class="page-no">06</div>
+        </section>
+
+        <section class="page case-opening" id="page-07">
+          <div class="hero-bleed">
+            <img src="images/agentland-1.png" alt="AgentLand 项目主视觉" />
+            <div class="frame-label">AI GAME / SYSTEM CASE</div>
+            <div class="hero-copy">
+              <div class="eyebrow">Core Case</div>
+              <h2 class="display display-lg">当 AI 开始替人做决定，<br />界面从此不再只是皮肤。</h2>
+              <div class="meta-row">
+                <span>AgentLand 实验室项目</span>
+                <span>2025</span>
+                <span>独立开发者</span>
+              </div>
+            </div>
+          </div>
+          <div class="page-no">07</div>
+        </section>
+
+        <section class="page case-study" id="page-08">
+          <div class="page-inner">
+            <div class="case-visual">
+              <img src="images/agentland-2.png" alt="AgentLand 项目界面" />
+              <div class="frame-overlay"></div>
+            </div>
+            <div class="case-copy">
+              <div class="stack">
+                <div class="eyebrow">Gap / Build / Echo</div>
+                <h2 class="display display-md">把交互结构、Prompt 逻辑与游戏体验放进同一套系统。</h2>
+                <p class="small">
+                  在清华大学深圳国际研究生院 AgentLand 实验室培训项目中，我在 15 天内从零完成《夺宝奇兵》游戏开发，
+                  围绕智能 NPC 的对话、决策与交互逻辑，搭建了一套可运行的 AI 游戏体验。
+                </p>
+              </div>
+              <div class="meta-stack">
+                <div class="meta-item"><span>项目</span><div>AgentLand 实验室 AI 游戏开发项目</div></div>
+                <div class="meta-item"><span>角色</span><div>独立开发者</div></div>
+                <div class="meta-item"><span>关键词</span><div>Prompt 工程 / 游戏设计 / AI NPC / 系统交互</div></div>
+              </div>
+              <div class="evidence-list">
+                <article><strong>缺口</strong>AI 能力存在，但缺少完整、可信、可体验的落地场景。</article>
+                <article><strong>构建</strong>从世界观、交互路径到 NPC 行为逻辑，建立完整链路。</article>
+                <article><strong>回响</strong>项目获得实验室官方认证并上线平台。</article>
+              </div>
+            </div>
+          </div>
+          <div class="page-no">08</div>
+        </section>
+
+        <section class="page process" id="page-09">
+          <div class="page-inner">
+            <div class="eyebrow">Process Evidence</div>
+            <h2 class="display display-md">不是把 AI 加进游戏，而是把 AI 变成玩法的一部分。</h2>
+            <div class="film-strip">
+              <div class="film-cell"><img src="images/agentland-2.png" alt="流程图示 1" /></div>
+              <div class="film-cell"><img src="images/agentland-3.png" alt="流程图示 2" /></div>
+              <div class="film-cell"><img src="images/agentland-1.png" alt="流程图示 3" /></div>
+            </div>
+            <div class="film-caption">
+              <div>以任务目标为核心，梳理玩家与 NPC 的关键交互节点。</div>
+              <div>用 Prompt 工程组织 NPC 的行为边界、反馈方式与叙事推进。</div>
+              <div>把界面、对话与游戏机制统一到同一体验节奏中。</div>
+            </div>
+          </div>
+          <div class="page-no">09</div>
+        </section>
+
+        <section class="page result-page" id="page-10">
+          <div class="page-inner">
+            <div class="result-side">
+              <div class="eyebrow">Result</div>
+              <div class="quote">不是把 AI 加到游戏里，<br />而是把 AI 变成玩法本身。</div>
+              <div class="muted-box">
+                <div class="micro">项目结果</div>
+                <p class="small">15 天完成开发 / 获实验室官方认证 / 成功上线平台 / 证明系统思维与快速落地能力。</p>
+              </div>
+              <div class="muted-box">
+                <div class="micro">你会记住什么</div>
+                <p class="small">我不仅能做视觉，也能让复杂逻辑变成真实可体验的作品。</p>
+              </div>
+            </div>
+            <div class="certificate">
+              <img src="images/agentland-certificate.jpg" alt="AgentLand 认证证书" />
+            </div>
+          </div>
+          <div class="page-no">10</div>
+        </section>
+
+        <section class="page support" id="page-11">
+          <div class="page-inner">
+            <div class="support-visual">
+              <div class="frame-capture" data-label="LOST LIGHT / UNITY"><img src="media/images-web/booklet-frames/lost-light-12.webp" alt="LOST LIGHT / UNITY静帧" decoding="async" /></div>
+            </div>
+            <div class="support-copy">
+              <div class="eyebrow">Support Work</div>
+              <h2 class="display display-md">《遗光》让“文化主题”第一次变成我可以操控的空间体验。</h2>
+              <p class="small">
+                《遗光》是一款以圆明园十二铜首为叙事线索的 3D 冒险解谜作品。它补充了我在 Unity、场景搭建、
+                文物主题叙事与交互实现上的能力，也证明我不只停留在视觉表达，而是可以把文化主题转化为可游玩的空间体验。
+              </p>
+              <div class="meta-stack">
+                <div class="meta-item"><span>能力</span><div>Unity / C# / Blender / 场景叙事</div></div>
+                <div class="meta-item"><span>位置</span><div>二级支撑项目，用于拓展系统与 3D 维度</div></div>
+              </div>
+            </div>
+          </div>
+          <div class="page-no">11</div>
+        </section>
+
+        <section class="page breath" id="page-12">
+          <div class="page-inner">
+            <blockquote>当逻辑能够被体验，<br />系统就拥有了叙事能力。</blockquote>
+          </div>
+          <div class="page-no">12</div>
+        </section>
+
+        <section class="page chapter" id="page-13">
+          <div class="page-inner">
+            <div class="stack">
+              <div class="chapter-mark">02</div>
+              <div class="eyebrow">Cinematic Narrative</div>
+              <h2 class="display display-lg">影像叙事</h2>
+              <p class="lede">叙事不止发生在台词里，也发生在节奏、光线、镜头与停顿之间。</p>
+            </div>
+            <div class="chapter-graphic"></div>
+          </div>
+          <div class="page-no">13</div>
+        </section>
+
+        <section class="page case-opening" id="page-14">
+          <div class="hero-bleed">
+            <div class="frame-capture" data-label="YOUTH / FILM"><img src="media/images-web/booklet-frames/youth-47.webp" alt="YOUTH / FILM静帧" decoding="async" /></div>
+            <div class="frame-label">AWARDED SHORT FILM</div>
+            <div class="hero-copy">
+              <div class="eyebrow">Core Case</div>
+              <h2 class="display display-lg">真实案例被重新写成影像，<br />教育因此拥有了情绪温度。</h2>
+              <div class="meta-row">
+                <span>青春不摇晃</span>
+                <span>2024</span>
+                <span>摄影 / 配音</span>
+              </div>
+            </div>
+          </div>
+          <div class="page-no">14</div>
+        </section>
+
+        <section class="page case-study" id="page-15">
+          <div class="page-inner">
+            <div class="case-visual">
+              <img src="images/video-award.png" alt="青春不摇晃获奖海报" />
+            </div>
+            <div class="case-copy">
+              <div class="eyebrow">Gap / Build / Echo</div>
+              <h2 class="display display-md">教育议题不该只是说服，也应该被感受到。</h2>
+              <p class="small">
+                《青春不摇晃》根据真实案例改编，以微电影的方式讨论价值判断、青年成长与英雄叙事。
+                我在项目中承担摄影与配音工作，参与了从画面叙事到情绪传递的关键部分。
+              </p>
+              <div class="evidence-list">
+                <article><strong>缺口</strong>教育议题常停留在说教层面，缺少真正进入情绪的方式。</article>
+                <article><strong>构建</strong>通过镜头调度、节奏控制与后期情绪强化，使主题获得可感知的张力。</article>
+                <article><strong>回响</strong>作品获教育部第七届全国高校大学生微电影展示活动长视频组国家特等奖。</article>
+              </div>
+            </div>
+          </div>
+          <div class="page-no">15</div>
+        </section>
+
+        <section class="page process" id="page-16">
+          <div class="page-inner">
+            <div class="eyebrow">Storyboard Rhythm</div>
+            <h2 class="display display-md">摄影、声音与剪辑，共同决定影像的情绪流速。</h2>
+            <div class="film-strip">
+              <div class="film-cell"><div class="frame-capture" data-label="SCENE 01"><img src="media/images-web/booklet-frames/youth-28.webp" alt="SCENE 01静帧" decoding="async" /></div></div>
+              <div class="film-cell"><div class="frame-capture" data-label="SCENE 02"><img src="media/images-web/booklet-frames/youth-72.webp" alt="SCENE 02静帧" decoding="async" /></div></div>
+              <div class="film-cell"><div class="frame-capture" data-label="SCENE 03"><img src="media/images-web/booklet-frames/youth-126.webp" alt="SCENE 03静帧" decoding="async" /></div></div>
+            </div>
+            <div class="film-caption">
+              <div>从真实案例中提炼人物冲突，增强叙事代入感。</div>
+              <div>通过摄影与后期节奏控制，让价值议题进入具体情境。</div>
+              <div>用配音和声音设计补足情绪层的表达强度。</div>
+            </div>
+          </div>
+          <div class="page-no">16</div>
+        </section>
+        
+        <section class="page result-page" id="page-17">
+          <div class="page-inner">
+            <div class="result-side">
+              <div class="eyebrow">National Special Prize</div>
+              <div class="quote">当影像真正进入人物和现场，<br />教育题材也可以拥有电影的力度。</div>
+              <div class="muted-box">
+                <div class="micro">项目价值</div>
+                <p class="small">它证明了我对镜头、情绪和主题表达之间关系的判断，不只是完成作品，而是完成有效表达。</p>
+              </div>
+            </div>
+            <div class="certificate">
+              <img src="images/honors/2024年3月教育部第七届全国高校微电影展示活动长视频组全国特等奖.png" alt="全国特等奖证书" />
+            </div>
+          </div>
+          <div class="page-no">17</div>
+        </section>
+
+        <section class="page case-opening series-opening" id="page-18">
+          <div class="hero-bleed">
+            <div class="frame-capture" data-label="COCOON / AIGC"><img src="media/images-web/booklet-frames/cocoon-21.webp" alt="COCOON / AIGC静帧" decoding="async" /></div>
+            <div class="frame-label">AIGC VISUAL NARRATIVE</div>
+            <div class="hero-copy">
+              <div class="eyebrow">Series Opening</div>
+              <h2 class="display display-lg">生成式媒介不是捷径，<br />而是一种新的镜头语言。</h2>
+            </div>
+          </div>
+          <div class="page-no">18</div>
+        </section>
+
+        <section class="page series-overview" id="page-19">
+          <div class="page-inner">
+            <div class="case-visual">
+              <div class="frame-capture" data-label="茧·连·离"><img src="media/images-web/booklet-frames/cocoon-48.webp" alt="茧·连·离静帧" decoding="async" /></div>
+            </div>
+            <div class="series-stack">
+              <div class="muted-box">
+                <div class="eyebrow">Series Anchor</div>
+                <h2 class="display display-md">《茧·连·离》把“数字异化”变成可感知的视觉压迫。</h2>
+                <p class="small">黑白蚀刻与流体变形不只是风格，而是主题结构本身。</p>
+              </div>
+              <div class="triple-strip">
+                <div class="series-card"><div class="frame-capture" data-label="FRAME 01"><img src="media/images-web/booklet-frames/cocoon-21.webp" alt="FRAME 01静帧" decoding="async" /></div></div>
+                <div class="series-card"><div class="frame-capture" data-label="FRAME 02"><img src="media/images-web/booklet-frames/cocoon-75.webp" alt="FRAME 02静帧" decoding="async" /></div></div>
+                <div class="series-card"><div class="frame-capture" data-label="FRAME 03"><img src="media/images-web/booklet-frames/cocoon-88.webp" alt="FRAME 03静帧" decoding="async" /></div></div>
+              </div>
+            </div>
+          </div>
+          <div class="page-no">19</div>
+        </section>
+
+        <section class="page process" id="page-20">
+          <div class="page-inner">
+            <div class="eyebrow">AIGC Range</div>
+            <h2 class="display display-md">同一方法，可以承载完全不同的主题密度。</h2>
+            <div class="triple-strip">
+              <div class="series-card"><div class="frame-capture" data-label="儿童安全教育"><img src="media/images-web/booklet-frames/learn-to-protect-yourself-18.webp" alt="儿童安全教育静帧" decoding="async" /></div></div>
+              <div class="series-card"><div class="frame-capture" data-label="毁灭"><img src="media/images-web/booklet-frames/destruction-hd-44.webp" alt="毁灭静帧" decoding="async" /></div></div>
+              <div class="series-card"><div class="frame-capture" data-label="幻音国潮"><img src="media/images-web/booklet-frames/guoyin-guochao-mv-34.webp" alt="幻音国潮静帧" decoding="async" /></div></div>
+            </div>
+            <div class="film-caption">
+              <div>儿童主题需要更柔软、更友好的视觉语言。</div>
+              <div>末日叙事强调压迫、毁灭与悲壮的世界构成。</div>
+              <div>国潮 MV 把东方元素与赛博节奏压缩到同一舞台感中。</div>
+            </div>
+          </div>
+          <div class="page-no">20</div>
+        </section>
+
+        <section class="page method" id="page-21">
+          <div class="page-inner">
+            <article class="method-card">
+              <strong>01 概念命题</strong>
+              <p class="small">从议题与情绪出发，而不是从模型能力出发。</p>
+            </article>
+            <article class="method-card">
+              <strong>02 视觉设定</strong>
+              <p class="small">先建立视觉语汇，再决定图像的生成方向与镜头质感。</p>
+            </article>
+            <article class="method-card">
+              <strong>03 镜头生成</strong>
+              <p class="small">让提示词、构图与动态转换共同服务于同一叙事方向。</p>
+            </article>
+            <article class="method-card">
+              <strong>04 整合成片</strong>
+              <p class="small">剪辑、节奏、声音与信息强化决定最终作品是否成立。</p>
+            </article>
+          </div>
+          <div class="page-no">21</div>
+        </section>
+
+        <section class="page chapter" id="page-22">
+          <div class="page-inner">
+            <div class="stack">
+              <div class="chapter-mark">03</div>
+              <div class="eyebrow">Visual Translation</div>
+              <h2 class="display display-lg">视觉转译</h2>
+              <p class="lede">当文化被重新转译，视觉就不再只是表面风格。</p>
+            </div>
+            <div class="chapter-graphic"></div>
+          </div>
+          <div class="page-no">22</div>
+        </section>
+
+        <section class="page support" id="page-23">
+          <div class="page-inner">
+            <div class="support-visual">
+              <div class="poster-wall">
+                <img src="images/poster-design-1.jpg" alt="海报 1" />
+                <img src="images/poster-design-2.jpg" alt="海报 2" />
+                <img src="images/poster-design-3.jpg" alt="海报 3" />
+                <img src="images/poster-design-4.jpg" alt="海报 4" />
+                <img src="images/poster-design-5.jpg" alt="海报 5" />
+                <img src="images/poster-design-6.jpg" alt="海报 6" />
+                <img src="images/poster-collection-3.png" alt="海报 7" />
+                <img src="images/poster-collection-9.png" alt="海报 8" />
+              </div>
+            </div>
+            <div class="support-copy">
+              <div class="eyebrow">Poster Series</div>
+              <h2 class="display display-md">系列化排布比“单张好看”更重要。</h2>
+              <p class="small">
+                海报系列让我持续练习如何在单张画面中，同时处理信息密度、情绪张力与视觉秩序。
+                在画册中，它们不再被逐张平均展示，而是被组织成一组有节奏的视觉墙。
+              </p>
+            </div>
+          </div>
+          <div class="page-no">23</div>
+        </section>
+
+        <section class="page poster-detail" id="page-24">
+          <div class="page-inner">
+            <div class="poster-focus">
+              <img src="images/poster-collection-1.jpg" alt="海报主视觉" />
+            </div>
+            <div class="stack">
+              <div>
+                <div class="eyebrow">Detail Reading</div>
+                <h2 class="display display-md">构图、字体、色彩和留白从来不是四件事，而是一件事的四种表现。</h2>
+              </div>
+              <div class="detail-grid">
+                <div class="detail-crop"><img src="images/poster-collection-10.png" alt="海报细节 1" /></div>
+                <div class="detail-crop"><img src="images/poster-collection-31.png" alt="海报细节 2" /></div>
+                <div class="detail-crop"><img src="images/poster-collection-6.png" alt="海报细节 3" /></div>
+                <div class="detail-crop"><img src="images/poster-collection-11.png" alt="海报细节 4" /></div>
+              </div>
+            </div>
+          </div>
+          <div class="page-no">24</div>
+        </section>
+
+        <section class="page support" id="page-25">
+          <div class="page-inner">
+            <div class="support-visual">
+              <img src="images/chongqing-design.jpg" alt="重庆文创设计" />
+            </div>
+            <div class="support-copy">
+              <div class="eyebrow">Cultural Product</div>
+              <h2 class="display display-md">不是把重庆元素堆上去，而是把城市气质重新组织成一套视觉系统。</h2>
+              <p class="small">
+                重庆文创项目从“山城红韵、魔幻都市、火辣江湖”三条线索切入，再把它们转化为一套可落地的视觉应用系统。
+                这不是单纯做图，而是在做一次文化信息的再组织。
+              </p>
+              <div class="muted-box">
+                <div class="micro">应用方向</div>
+                <p class="small">包装 / 周边 / 城市传播 / 文旅延展</p>
+              </div>
+            </div>
+          </div>
+          <div class="page-no">25</div>
+        </section>
+
+        <section class="page support" id="page-26">
+          <div class="page-inner">
+            <div class="support-visual">
+              <img src="images/ip-design-1.jpg" alt="IP 角色主视觉" />
+            </div>
+            <div class="support-copy">
+              <div class="eyebrow">IP Character</div>
+              <h2 class="display display-md">IP 设计的重点，不只是形象可爱，而是角色是否具备可延展的系统性。</h2>
+              <div class="poster-wall">
+                <img src="images/ip-design-2.jpg" alt="IP 2" />
+                <img src="images/ip-design-3.jpg" alt="IP 3" />
+                <img src="images/ip-design-4.jpg" alt="IP 4" />
+                <img src="images/ip-design-5.jpg" alt="IP 5" />
+                <img src="images/ip-design-6.jpg" alt="IP 6" />
+                <img src="images/huxiaoli-1.jpg" alt="狐小狸 1" />
+                <img src="images/huxiaoli-2.jpg" alt="狐小狸 2" />
+                <img src="images/huxiaoli-3.jpg" alt="狐小狸 3" />
+              </div>
+            </div>
+          </div>
+          <div class="page-no">26</div>
+        </section>
+
+        <section class="page process" id="page-27">
+          <div class="page-inner">
+            <div class="eyebrow">Motion Supplement</div>
+            <h2 class="display display-md">动态后期训练，反过来塑造了我在静态版面里的“时间感”。</h2>
+            <div class="ae-strip">
+              <div class="film-cell"><div class="frame-capture" data-label="AE 01"><img src="media/images-web/booklet-frames/AE0-6.webp" alt="AE 01静帧" decoding="async" /></div></div>
+              <div class="film-cell"><div class="frame-capture" data-label="AE 02"><img src="media/images-web/booklet-frames/AE1-3.webp" alt="AE 02静帧" decoding="async" /></div></div>
+              <div class="film-cell"><div class="frame-capture" data-label="AE 03"><img src="media/images-web/booklet-frames/AE2-5.webp" alt="AE 03静帧" decoding="async" /></div></div>
+            </div>
+            <div class="film-caption">
+              <div>运动曲线训练了我对节奏切换的控制。</div>
+              <div>特效叠加让我更敏感于层次与视觉主次。</div>
+              <div>动态思维最终回流到静态的画面组织里。</div>
+            </div>
+          </div>
+          <div class="page-no">27</div>
+        </section>
+
+        <section class="page honors" id="page-28">
+          <div class="page-inner">
+            <div class="honor-copy">
+              <div class="eyebrow">Selected Honors</div>
+              <h2 class="display display-md">证书不是作品本身，但它们为判断力、执行力与结果可信度提供了外部证明。</h2>
+              <ul>
+                <li>教育部第七届全国高校大学生微电影展示活动长视频组国家特等奖</li>
+                <li>2023–2024、2024–2025 连续两年国家奖学金</li>
+                <li>国青杯艺术设计作品展评全国一等奖</li>
+                <li>重庆市普通高校优秀学生干部</li>
+                <li>校级十大优秀学生标兵（技能标兵）</li>
+              </ul>
+            </div>
+            <div class="honor-grid">
+              <div class="honor-card"><img src="images/honors/2024年3月教育部第七届全国高校微电影展示活动长视频组全国特等奖.png" alt="微电影特等奖" /></div>
+              <div class="honor-card"><img src="images/honors/2024年12月2023—2024年度国家奖学金.jpg" alt="国家奖学金 2024" /></div>
+              <div class="honor-card"><img src="images/honors/2025年12月2024—2025年度国家奖学金.jpg" alt="国家奖学金 2025" /></div>
+              <div class="honor-card"><img src="images/honors/2024年12月国青杯艺术设计作品展评全国一等奖.jpg" alt="国青杯一等奖" /></div>
+              <div class="honor-card"><img src="images/honors/2025年8月荣获重庆市普通高校2025年度优秀学生干部.png" alt="优秀学生干部" /></div>
+              <div class="honor-card"><img src="images/honors/2024年12月被评为校级十大优秀学生标兵—技能标兵.jpg" alt="校级十大优秀学生标兵" /></div>
+            </div>
+          </div>
+          <div class="page-no">28</div>
+        </section>
+
+        <section class="page contact" id="page-29">
+          <div class="page-inner">
+            <div class="stack">
+              <div class="eyebrow">Contact</div>
+              <h2 class="display display-lg">如果这些作品让你产生兴趣，<br />欢迎继续交流。</h2>
+              <p class="small">
+                我愿意继续讨论影像、系统、AIGC 与设计之间的可能性，也欢迎围绕项目合作、升学申请或创作方向展开更深入的对话。
+              </p>
+              <div class="contact-grid">
+                <div class="contact-item"><strong>Mail</strong><div>290820492@qq.com</div></div>
+                <div class="contact-item"><strong>Phone</strong><div>+86 182 8061 4520</div></div>
+                <div class="contact-item"><strong>WeChat</strong><div>182 8061 4520</div></div>
+                <div class="contact-item"><strong>QQ</strong><div>290 820 492</div></div>
+              </div>
+            </div>
+            <div class="contact-visual">
+              <div class="qr-box">
+                <img src="images/website-qr.png" alt="网站二维码" />
+              </div>
+              <div class="resume-box">
+                <img src="/media/images-web/resume-final-56cddab05a90.png.webp" alt="简历预览" />
+              </div>
+            </div>
+          </div>
+          <div class="page-no">29</div>
+        </section>
+
+        <section class="page closing" id="page-30">
+          <div class="page-inner">
+            <blockquote>创作不是寻找一种固定风格，<br />而是在不同媒介里，保持同一种判断。</blockquote>
+          </div>
+          <div class="page-no">30</div>
+        </section>
+
+        <section class="page inside-back" id="page-31">
+          <div class="page-inner">
+            <div class="eyebrow">Inside Back Cover</div>
+            <div class="rule" style="width: 220px;"></div>
+          </div>
+          <div class="page-no">31</div>
+        </section>
+
+        <section class="page back-cover" id="page-32">
+          <div class="page-inner">
+            <div class="back-signoff">
+              <div class="eyebrow">Back Cover</div>
+              <h2 class="display display-md">张飞</h2>
+              <p class="lede">数字内容创作 · 作品集 2024–2026</p>
+            </div>
+          </div>
+          <div class="page-no">32</div>
+        </section>
+      </main>
+    </div>
+
+    <script>
+      const toggleView = document.getElementById("toggleView");
+      const printButton = document.getElementById("printBooklet");
+
+      toggleView?.addEventListener("click", () => {
+        document.body.classList.toggle("overview");
+      });
+
+      printButton?.addEventListener("click", () => {
+        window.print();
+      });
+
+    </script>
+  </body>
+</html>
