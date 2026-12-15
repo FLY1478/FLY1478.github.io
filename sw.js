@@ -1,7 +1,7 @@
 // Portfolio speed-v4 Service Worker (0-byte repeat visits, media cache, idle route warming)
-const CACHE_NAME = 'portfolio-sw-006d37c523fe322d';
+const CACHE_NAME = 'portfolio-sw-13812138007f7423';
 const MEDIA_CACHE = 'portfolio-media-v1';
-const CORE_PRECACHE = ["/", "/_next/static/media/portfolio-noto-serif-sc-headings-a48f5789f5a90cb0.woff2", "/_next/static/media/portfolio-noto-serif-sc-home-5127833398b77c78.woff2", "/_next/static/chunks/webpack-c70435854c13edc7.js", "/_next/static/chunks/4bd1b696-c023c6e3521b1417.js", "/_next/static/chunks/493-fce86041445038fd.js", "/_next/static/chunks/main-app-f618e432add3f412.js", "/_next/static/chunks/301-c32d8415ec4c8388.js", "/_next/static/chunks/619-ba102abea3e3d0e4.js", "/_next/static/chunks/app/not-found-efde9b823a91b4f2.js", "/_next/static/chunks/832-50e726db107d1d24.js", "/_next/static/chunks/941-06e341b6773f5aaa.js", "/_next/static/chunks/538-2e63be58392097c2.js", "/_next/static/chunks/app/page-d08dc094dab0514e.js", "/_next/static/chunks/app/layout-4777c60badd5958d.js", "/_next/static/chunks/35-39bbd2510fc3390a.js", "/images/contact-icons/mail.svg", "/images/contact-icons/phone.svg", "/images/contact-icons/wechat.svg", "/images/contact-icons/qq.svg"];
+const CORE_PRECACHE = ["/", "/_next/static/media/portfolio-noto-serif-sc-headings-a48f5789f5a90cb0.woff2", "/_next/static/media/portfolio-noto-serif-sc-home-5127833398b77c78.woff2", "/_next/static/chunks/webpack-c70435854c13edc7.js", "/_next/static/chunks/4bd1b696-c023c6e3521b1417.js", "/_next/static/chunks/493-fce86041445038fd.js", "/_next/static/chunks/main-app-f618e432add3f412.js", "/_next/static/chunks/301-c32d8415ec4c8388.js", "/_next/static/chunks/619-ba102abea3e3d0e4.js", "/_next/static/chunks/app/not-found-efde9b823a91b4f2.js", "/_next/static/chunks/832-50e726db107d1d24.js", "/_next/static/chunks/941-06e341b6773f5aaa.js", "/_next/static/chunks/538-2e63be58392097c2.js", "/_next/static/chunks/app/page-d08dc094dab0514e.js", "/_next/static/chunks/app/layout-d6728e74ff21d80d.js", "/_next/static/chunks/35-39bbd2510fc3390a.js", "/images/contact-icons/mail.svg", "/images/contact-icons/phone.svg", "/images/contact-icons/wechat.svg", "/images/contact-icons/qq.svg"];
 const MAX_MEDIA = 220;
 
 self.addEventListener('install', event => {
@@ -20,7 +20,7 @@ self.addEventListener('activate', event => {
   );
 });
 
-const routeChunks = ["/_next/static/chunks/286-237d84aac039b377.js", "/_next/static/chunks/272-5f41402c4057eac2.js", "/_next/static/chunks/app/works/%5Bslug%5D/page-8356b60a5a44fcfc.js", "/_next/static/chunks/app/honors/page-1c2fd30605302c1f.js"];
+const routeChunks = ["/_next/static/css/1f1f135d21a0128b.css", "/_next/static/css/c1104bd19141c5b0.css", "/_next/static/chunks/286-237d84aac039b377.js", "/_next/static/chunks/272-5f41402c4057eac2.js", "/_next/static/chunks/app/works/%5Bslug%5D/page-8356b60a5a44fcfc.js", "/_next/static/chunks/app/honors/page-1c2fd30605302c1f.js"];
 const warming = new Map();
 function warm(cache, url) {
   if (warming.has(url)) return warming.get(url);
