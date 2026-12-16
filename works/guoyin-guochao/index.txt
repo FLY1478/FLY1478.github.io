@@ -6,7 +6,7 @@
 6:I[8924,[],""]
 7:I[3293,["301","static/chunks/301-c32d8415ec4c8388.js","619","static/chunks/619-ba102abea3e3d0e4.js","345","static/chunks/app/not-found-efde9b823a91b4f2.js"],"default"]
 8:I[8955,["177","static/chunks/app/layout-d6728e74ff21d80d.js"],"Analytics"]
-9:I[9643,["301","static/chunks/301-c32d8415ec4c8388.js","832","static/chunks/832-50e726db107d1d24.js","619","static/chunks/619-ba102abea3e3d0e4.js","286","static/chunks/286-237d84aac039b377.js","35","static/chunks/35-86050e1da31b2e5f.js","538","static/chunks/538-2e63be58392097c2.js","272","static/chunks/272-3a0783db8a6b68da.js","352","static/chunks/app/works/guoyin-guochao/page-bce08165e8de1ed7.js"],"ProjectDetail"]
+9:I[9643,["301","static/chunks/301-c32d8415ec4c8388.js","832","static/chunks/832-50e726db107d1d24.js","619","static/chunks/619-ba102abea3e3d0e4.js","286","static/chunks/286-237d84aac039b377.js","35","static/chunks/35-85c3f05640c388e2.js","538","static/chunks/538-2e63be58392097c2.js","272","static/chunks/272-6de2a9b72e61fe7c.js","352","static/chunks/app/works/guoyin-guochao/page-bce08165e8de1ed7.js"],"ProjectDetail"]
 a:I[4431,[],"OutletBoundary"]
 c:I[5278,[],"AsyncMetadataOutlet"]
 e:I[4431,[],"ViewportBoundary"]
